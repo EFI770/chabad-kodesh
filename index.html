@@ -97,10 +97,8 @@ body.dark .mobile-menu{background:#0f1d33}
 .side-card h3{color:#fff;font-weight:800;font-size:20px;margin:0 0 8px;letter-spacing:-.3px}
 .side-card .desc{color:rgba(255,255,255,.8);font-size:14.5px;margin:0 0 16px}
 .side-list{list-style:none;margin:0 0 18px;padding:0}
-.side-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.28);font-size:14.5px}
+.side-list li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.28);font-size:15px;font-weight:600}
 .side-list li:last-child{border-bottom:0}
-.side-list span{color:rgba(255,255,255,.85)}
-.side-list strong{color:#fff;font-weight:600;text-align:left}
 .side-card-actions{display:flex;flex-direction:column;gap:10px}
 .side-card-actions .btn-petrol{background:#fff;color:#1d5b8a}
 .side-card-actions .btn-petrol:hover{filter:brightness(.96)}
@@ -116,11 +114,12 @@ body.dark .mobile-menu{background:#0f1d33}
 .s-card h3{color:var(--text);font-weight:700;font-size:18px;margin:12px 0 6px}
 .s-card p{color:var(--muted);font-size:14px;margin:0;line-height:1.6}
 
+#kodesh{scroll-margin-top:84px}
 .kodesh-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.k-card{padding:24px}
+.k-card{padding:24px;display:flex;flex-direction:column}
+.k-actions{margin-top:auto}
 .k-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .k-icon{width:38px;height:38px;border-radius:50%;background:var(--ac-soft);color:var(--pr);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
-.price-tag{background:var(--ac-soft);color:var(--pr);font-weight:700;font-size:13.5px;padding:5px 13px;border-radius:999px}
 .k-card h3{color:var(--text);font-weight:800;font-size:20px;margin:0 0 6px;letter-spacing:-.3px}
 .k-card p{color:var(--muted);font-size:14.5px;margin:0 0 16px;line-height:1.65}
 .k-actions .btn{padding:10px 24px;font-size:14.5px}
@@ -249,14 +248,15 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
       <aside class="side-card">
         <div class="eyebrow">עכשיו באתר</div>
         <h3>תשמישי קדושה בליווי אישי</h3>
-        <p class="desc">התאמה לרמה ולתקציב — תפילין, מזוזות, טליתות וסטים לבר מצווה.</p>
+        <p class="desc">ליווי אישי בבחירת תשמישי קדושה. לפרטים ולהתאמה אפשר לפנות בוואטסאפ.</p>
         <ul class="side-list" id="sideList">
-          <li><span>מזוזות</span><strong>בדיקה: החל מ־30 ₪ · מזוזות: החל מ־120 ₪</strong></li>
-          <li><span>תפילין</span><strong>החל 1000 ₪ · לפי רמה והגהה</strong></li>
-          <li><span>טליתות</span><strong>החל מ־250 ₪ · לפי סוג וגודל</strong></li>
+          <li>סטים לבר מצווה</li>
+          <li>מזוזות</li>
+          <li>תפילין</li>
+          <li>טליתות</li>
         </ul>
         <div class="side-card-actions">
-          <a class="btn btn-petrol" href="#kodesh">למחירים</a>
+          <a class="btn btn-petrol" href="#kodesh">להצעות ולפרטים</a>
           <a class="btn btn-outline" href="https://wa.me/972527707441" target="_blank" rel="noopener">שאלה בוואטסאפ</a>
         </div>
       </aside>
@@ -285,8 +285,14 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
       <div class="sec-head">
         <div class="eyebrow" id="kodeshEyebrow">ליווי אישי</div>
         <h2 class="h2" id="kodeshTitle">תשמישי קדושה</h2>
+        <p>הצעות לבר מצווה ולבית. לפרטים ולהתאמה אישית, פנו אלינו בוואטסאפ.</p>
       </div>
-      <div class="kodesh-grid" id="kodeshGrid"></div>
+      <div class="kodesh-grid" id="kodeshGrid">
+        <div class="k-card"><div class="k-top"><div class="k-icon">1</div></div><h3>סטים לבר מצווה</h3><p>סט קומפלט בליווי אישי להורים ולנער.</p><div class="k-actions"><a class="btn btn-petrol" href="https://wa.me/972527707441?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%99%D7%A9%20%D7%9C%D7%A0%D7%95%20%D7%91%D7%A8%20%D7%9E%D7%A6%D7%95%D7%95%D7%94" target="_blank" rel="noopener">לפרטים / הזמנה</a></div></div>
+        <div class="k-card"><div class="k-top"><div class="k-icon">2</div></div><h3>מזוזות</h3><p>בדיקה • החלפה • קביעת מזוזה — שירות מסודר.</p><div class="k-actions"><a class="btn btn-petrol" href="https://wa.me/972527707441?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%9E%D7%96%D7%95%D7%96%D7%95%D7%AA" target="_blank" rel="noopener">לפרטים / הזמנה</a></div></div>
+        <div class="k-card"><div class="k-top"><div class="k-icon">3</div></div><h3>תפילין</h3><p>בר מצווה | שדרוג | מבוגרים — התאמה מלאה ובדיקה.</p><div class="k-actions"><a class="btn btn-petrol" href="https://wa.me/972527707441?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%AA%D7%A4%D7%99%D7%9C%D7%99%D7%9F" target="_blank" rel="noopener">לפרטים / הזמנה</a></div></div>
+        <div class="k-card"><div class="k-top"><div class="k-icon">4</div></div><h3>טליתות</h3><p>לבר מצווה ולשימוש יומיומי — לפי גודל וסגנון.</p><div class="k-actions"><a class="btn btn-petrol" href="https://wa.me/972527707441?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%A5%20%D7%9C%D7%92%D7%91%D7%99%20%D7%98%D7%9C%D7%99%D7%AA" target="_blank" rel="noopener">לפרטים / הזמנה</a></div></div>
+      </div>
     </div>
   </section>
 
@@ -425,20 +431,20 @@ function render(data){
 
   const k=data.kodesh||{};
   if($('kodeshTitle')) $('kodeshTitle').textContent=k.title||'תשמישי קדושה';
-  const order=['tefillin','mezuzah','tallit','barMitzvah'];
+  const order=['barMitzvah','mezuzah','tefillin','tallit'];
   const items=k.items||{};
   const grid=$('kodeshGrid');
-  if(grid){
+  if(grid && order.every(key=>items[key]?.title && items[key]?.desc)){
     grid.innerHTML=order.map((key,i)=>{
       const it=items[key]; if(!it) return '';
-      const wa='https://wa.me/972527707441?text='+encodeURIComponent(it.waText||'');
-      return `<div class="k-card"><div class="k-top"><div class="k-icon">${i+1}</div><span class="price-tag">${esc(it.price)}</span></div><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p><div class="k-actions"><a class="btn btn-petrol" href="${wa}" target="_blank" rel="noopener">לפרטים / הזמנה</a></div></div>`;
+      const message=it.waText||('שלום, אשמח לפרטים על '+it.title);
+      const wa='https://wa.me/972527707441?text='+encodeURIComponent(message);
+      return `<div class="k-card"><div class="k-top"><div class="k-icon">${i+1}</div></div><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p><div class="k-actions"><a class="btn btn-petrol" href="${wa}" target="_blank" rel="noopener">לפרטים / הזמנה</a></div></div>`;
     }).join('');
   }
   const side=$('sideList');
-  if(side){
-    const sideOrder=['mezuzah','tefillin','tallit'];
-    const lis=sideOrder.map(key=>{ const it=items[key]; return it?`<li><span>${esc(it.title)}</span><strong>${esc(it.price)}</strong></li>`:''; }).join('');
+  if(side && order.every(key=>items[key]?.title)){
+    const lis=order.map(key=>{ const it=items[key]; return it?`<li>${esc(it.title)}</li>`:''; }).join('');
     if(lis) side.innerHTML=lis;
   }
 

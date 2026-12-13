@@ -1,4 +1,4 @@
-const CACHE_NAME = "chabad-kodesh-v14";
+const CACHE_NAME = "chabad-kodesh-v15";
 const CACHE_PREFIX = "chabad-kodesh-"; // shared origin efi770.github.io: never touch other apps' caches
 const FILES_TO_CACHE = [
   "./",
@@ -11,12 +11,12 @@ const FILES_TO_CACHE = [
   "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./prices.json"
+  "./content.json"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(FILES_TO_CACHE.map((path) => new Request(path, { cache: "reload" }))))
   );
   self.skipWaiting();
 });
@@ -34,18 +34,23 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
   const isHTML = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
-  const isPrices = url.pathname.endsWith("prices.json");
+  const isCatalog = url.pathname.endsWith("content.json") || url.pathname.endsWith("prices.json");
 
-  // Always network-first for HTML and prices so updates reach PWA users
-  if (isHTML || isPrices) {
+  // Use the network first for site content so home-screen installs receive updates.
+  if (isHTML || isCatalog) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)));
+          }
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || (isHTML ? caches.match("./index.html") : null)))
+        .catch(async () => {
+          const cache = await caches.open(CACHE_NAME);
+          return (await cache.match(req)) || (isHTML && await cache.match("./index.html")) || Response.error();
+        })
     );
     return;
   }
