@@ -91,6 +91,19 @@ body.dark .mobile-menu{background:#0f1d33}
 #weeklyTeachingBody p{margin:14px 0;font-size:17px;line-height:1.8}
 #weeklyTeachingCitation{margin:20px 0 12px;color:var(--muted);font-size:14px}
 .teaching-calendar-credit{color:var(--muted);font-size:13px;display:block;margin-top:12px;text-decoration:underline}
+.hero-rebbe{margin:0 auto 18px;width:min(100%,264px);text-align:center}
+.hero-rebbe img{width:100%;height:auto;border-radius:14px;box-shadow:var(--sh)}
+.hero-rebbe figcaption{font-size:14px;color:var(--muted);margin-top:7px}
+.hero-rebbe figcaption a{text-decoration:underline}
+.hero-aside{display:contents}
+.hero-rebbe{grid-column:2;grid-row:1 / span 2}
+.hero-aside .side-card{grid-column:2;grid-row:3}
+.hero-grid > div:first-child{grid-row:1 / span 3}
+@media(max-width:960px){
+  .hero-grid > div:first-child,.hero-rebbe,.hero-aside .side-card{grid-column:1;grid-row:auto}
+  .hero-rebbe{order:-1;width:min(100%,208px);margin-bottom:0}
+  body.hero-actions-in-view .fab-wa:not(:focus) { visibility:hidden; }
+}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .hero-meta{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
 .meta-item b{display:block;color:var(--text);font-size:17px;font-weight:700}
@@ -251,6 +264,11 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
           <a class="btn btn-mint" href="#kodesh">תשמישי קדושה</a>
         </div>
       </div>
+      <div class="hero-aside">
+        <figure class="hero-rebbe">
+          <img src="media/rebbe-portrait.jpg" width="1013" height="1185" alt="הרבי מליובאוויטש, רבי מנחם מנדל שניאורסון" fetchpriority="high">
+          <figcaption>הרבי מליובאוויטש · RebbeDrive</figcaption>
+        </figure>
       <aside class="side-card">
         <div class="eyebrow">עכשיו באתר</div>
         <h3>תשמישי קדושה בליווי אישי</h3>
@@ -266,6 +284,7 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
           <a class="btn btn-outline" href="https://wa.me/972527707441" target="_blank" rel="noopener">שאלה בוואטסאפ</a>
         </div>
       </aside>
+      </div>
     </div>
   </section>
 
@@ -404,6 +423,13 @@ function closeMobile(){ $('mobileMenu').classList.remove('open'); $('hamburger')
 $('hamburger').onclick = () => { $('mobileMenu').classList.add('open'); $('hamburger').setAttribute('aria-expanded','true'); };
 $('closeMenu').onclick = closeMobile;
 $('year').textContent = new Date().getFullYear();
+
+const heroActions=document.querySelector('.hero-actions');
+if(heroActions && 'IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+    document.body.classList.toggle('hero-actions-in-view',entry.isIntersecting);
+  }).observe(heroActions);
+}
 
 const themeBtn=$('themeBtn');
 if(localStorage.getItem('ck-theme')==='dark') document.body.classList.add('dark');

@@ -1,4 +1,4 @@
-const CACHE_NAME = "chabad-kodesh-v16";
+const CACHE_NAME = "chabad-kodesh-v17";
 const CACHE_PREFIX = "chabad-kodesh-"; // shared origin efi770.github.io: never touch other apps' caches
 const FILES_TO_CACHE = [
   "./",
@@ -13,7 +13,8 @@ const FILES_TO_CACHE = [
   "./icon-512.png",
   "./content.json",
   "./weekly-teaching.mjs",
-  "./parasha-key.mjs"
+  "./parasha-key.mjs",
+  "./media/rebbe-portrait.jpg"
 ];
 
 self.addEventListener("install", (event) => {
