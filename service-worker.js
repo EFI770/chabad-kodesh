@@ -1,4 +1,4 @@
-const CACHE_NAME = "chabad-kodesh-v15";
+const CACHE_NAME = "chabad-kodesh-v16";
 const CACHE_PREFIX = "chabad-kodesh-"; // shared origin efi770.github.io: never touch other apps' caches
 const FILES_TO_CACHE = [
   "./",
@@ -11,7 +11,9 @@ const FILES_TO_CACHE = [
   "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./content.json"
+  "./content.json",
+  "./weekly-teaching.mjs",
+  "./parasha-key.mjs"
 ];
 
 self.addEventListener("install", (event) => {
@@ -35,6 +37,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   const isHTML = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
   const isCatalog = url.pathname.endsWith("content.json") || url.pathname.endsWith("prices.json");
+
+  const isTeachingData = url.origin === self.location.origin &&
+    /\/data\/(israel-parasha-schedule|approved-parasha-teachings)\.json$/.test(url.pathname);
+  // Do not cache approval or calendar data: offline means no teaching card.
+  if (isTeachingData) return;
 
   // Use the network first for site content so home-screen installs receive updates.
   if (isHTML || isCatalog) {
