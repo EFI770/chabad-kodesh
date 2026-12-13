@@ -43,6 +43,13 @@ body.dark .topbar{background:#0c1a30}
 
 .header{position:sticky;top:0;z-index:100;background:rgba(245,249,253,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 body.dark .header{background:rgba(12,26,48,.8)}
+.pinned-event{background:var(--pr-deep);color:#fff;font-size:.875rem;line-height:1.45}
+body.dark .pinned-event{background:#194263}
+.pinned-event-inner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:12px;row-gap:3px;padding:8px 0;overflow-wrap:anywhere;text-align:center}
+.pinned-event-title{font-weight:800;min-width:0}
+.pinned-event-schedule,.pinned-event-note{min-width:0;color:#eaf3fb}
+.pinned-event-note{flex-basis:100%;font-size:.8125rem}
+body.has-pinned-event main section[id]{scroll-margin-top:calc(var(--event-sticky-height, 112px) + 12px)}
 .header-inner{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
 .brand{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
 .brand-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line);background:#fff;flex:0 0 auto}
@@ -231,6 +238,13 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
     </nav>
     <button class="theme-btn" id="themeBtn" aria-label="מצב כהה" title="מצב כהה">◐</button>
     <button class="hamburger" id="hamburger" aria-label="תפריט" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+  </div>
+  <div class="pinned-event" id="pinnedEvent" hidden>
+    <div class="container pinned-event-inner">
+      <strong class="pinned-event-title"><bdi id="pinnedEventTitle"></bdi></strong>
+      <span class="pinned-event-schedule"><bdi id="pinnedEventSchedule"></bdi></span>
+      <span class="pinned-event-note" id="pinnedEventNote" hidden></span>
+    </div>
   </div>
 </header>
 
@@ -559,5 +573,6 @@ if('serviceWorker' in navigator){
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"8d7ac41306b44802b1cb639770fd8f82"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="a11y.js" defer></script>
 <script type="module" src="weekly-teaching.mjs"></script>
+<script type="module" src="pinned-event.mjs"></script>
 </body>
 </html>

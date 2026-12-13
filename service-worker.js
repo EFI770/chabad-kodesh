@@ -1,4 +1,4 @@
-const CACHE_NAME = "chabad-kodesh-v18";
+const CACHE_NAME = "chabad-kodesh-v19";
 const CACHE_PREFIX = "chabad-kodesh-"; // shared origin efi770.github.io: never touch other apps' caches
 const FILES_TO_CACHE = [
   "./",
@@ -13,6 +13,7 @@ const FILES_TO_CACHE = [
   "./icon-512.png",
   "./content.json",
   "./weekly-teaching.mjs",
+  "./pinned-event.mjs",
   "./parasha-key.mjs",
   "./media/rebbe-portrait.jpg"
 ];
@@ -41,8 +42,10 @@ self.addEventListener("fetch", (event) => {
 
   const isTeachingData = url.origin === self.location.origin &&
     /\/data\/(israel-parasha-schedule|approved-parasha-teachings)\.json$/.test(url.pathname);
-  // Do not cache approval or calendar data: offline means no teaching card.
-  if (isTeachingData) return;
+  const isPinnedEventData = url.origin === self.location.origin &&
+    url.pathname === new URL('./data/pinned-event.json', self.location.href).pathname;
+  // An event may have been cancelled. Don't show a cached schedule offline.
+  if (isTeachingData || isPinnedEventData) return;
 
   // Use the network first for site content so home-screen installs receive updates.
   if (isHTML || isCatalog) {
