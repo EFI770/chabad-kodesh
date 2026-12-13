@@ -45,10 +45,12 @@ body.dark .topbar{background:#0c1a30}
 body.dark .header{background:rgba(12,26,48,.8)}
 .pinned-event{background:var(--pr-deep);color:#fff;font-size:.875rem;line-height:1.45}
 body.dark .pinned-event{background:#194263}
-.pinned-event-inner{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:12px;row-gap:3px;padding:8px 0;overflow-wrap:anywhere;text-align:center}
+.pinned-event-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 32px;padding:7px 0;text-align:center}
+.pinned-event-item{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:1px 10px;overflow-wrap:anywhere;min-width:0}
 .pinned-event-title{font-weight:800;min-width:0}
 .pinned-event-schedule,.pinned-event-note{min-width:0;color:#eaf3fb}
 .pinned-event-note{flex-basis:100%;font-size:.8125rem}
+@media(max-width:570px){.pinned-event-inner{display:grid;gap:4px}.pinned-event-item+.pinned-event-item{border-block-start:1px solid #ffffff30;padding-block-start:4px}}
 body.has-pinned-event main section[id]{scroll-margin-top:calc(var(--event-sticky-height, 112px) + 12px)}
 .header-inner{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
 .brand{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
@@ -240,11 +242,7 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
     <button class="hamburger" id="hamburger" aria-label="תפריט" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
   </div>
   <div class="pinned-event" id="pinnedEvent" hidden>
-    <div class="container pinned-event-inner">
-      <strong class="pinned-event-title"><bdi id="pinnedEventTitle"></bdi></strong>
-      <span class="pinned-event-schedule"><bdi id="pinnedEventSchedule"></bdi></span>
-      <span class="pinned-event-note" id="pinnedEventNote" hidden></span>
-    </div>
+    <div class="container pinned-event-inner" id="pinnedEventItems"></div>
   </div>
 </header>
 

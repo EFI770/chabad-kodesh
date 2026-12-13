@@ -7,27 +7,42 @@ export function parsePinnedEvent(config) {
   return { title, schedule, note };
 }
 
+export function parsePinnedEvents(config) {
+  return (Array.isArray(config?.events) ? config.events : [config]).slice(0, 2)
+    .map(parsePinnedEvent).filter(Boolean);
+}
+
 export async function loadPinnedEvent(fetcher = fetch) {
   try {
     const response = await fetcher(new URL('./data/pinned-event.json', import.meta.url), { cache: 'no-store' });
-    if (!response.ok) return null;
-    return parsePinnedEvent(await response.json());
+    if (!response.ok) return [];
+    return parsePinnedEvents(await response.json());
   } catch {
-    return null;
+    return [];
   }
 }
 
 async function showPinnedEvent(doc) {
   const banner = doc.getElementById('pinnedEvent');
   if (!banner) return;
-  const event = await loadPinnedEvent();
-  if (!event) return;
+  const events = await loadPinnedEvent();
+  if (!events.length) return;
 
-  doc.getElementById('pinnedEventTitle').textContent = event.title;
-  doc.getElementById('pinnedEventSchedule').textContent = event.schedule;
-  const note = doc.getElementById('pinnedEventNote');
-  note.textContent = event.note;
-  note.hidden = !event.note;
+  const items = doc.getElementById('pinnedEventItems');
+  for (const event of events) {
+    const item = doc.createElement('div');
+    item.className = 'pinned-event-item';
+    function append(tag, role, text) {
+      const node = doc.createElement(tag);
+      node.className = `pinned-event-${role}`;
+      node.textContent = text;
+      item.append(node);
+    }
+    append('strong', 'title', event.title);
+    append('bdi', 'schedule', event.schedule);
+    if (event.note) append('span', 'note', event.note);
+    items.append(item);
+  }
   banner.hidden = false;
   const header = banner.closest('header');
   const updateOffset = () => doc.documentElement.style.setProperty('--event-sticky-height', `${header.offsetHeight}px`);
