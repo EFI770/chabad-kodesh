@@ -220,25 +220,51 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
   .sayings-banner{grid-column:1;grid-row:auto;width:min(100%,520px);justify-self:center;order:-2}
   .hero-grid .hero-rebbe{order:-3}
 }
-.sayings-banner{padding:17px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);color:var(--text)}
-.sayings-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block-end:9px;border-bottom:1px solid var(--ac-soft)}
-.sayings-bar h2{font-size:15px;line-height:1.5;color:var(--pr);font-weight:700;margin:0}
-#sayings-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sayings-cards{display:grid;align-items:center}
-.sayings-card{grid-area:1/1;margin:0;padding-block:12px}
-.sayings-card[aria-hidden="true"]{visibility:hidden}
-.sayings-card p{font-size:clamp(17px,1.45vw,20px);font-weight:600;line-height:1.6;margin:0 0 9px}
-.sayings-card figcaption{font-size:13px;line-height:1.5;color:var(--muted)}
-.sayings-card figcaption a{color:var(--pr-deep);text-decoration:underline;text-underline-offset:3px}
-.sayings-controls{display:grid;grid-template-columns:44px 1fr 44px;gap:6px}
-.sayings-controls[hidden]{display:none}
-.sayings-controls button{min-height:44px;padding:4px;border:1px solid var(--ac-soft);background:var(--bg-soft);border-radius:9px;color:var(--pr-deep);font-size:14px;font-weight:600;cursor:pointer}
-.sayings-controls button:hover{background:var(--ac-soft)}
-@media(max-width:960px){.sayings-banner{padding:13px 15px}.sayings-card{padding-block:10px}}
-
-@media(max-width:720px){
-  body.sayings-in-view .fab-wa:not(:focus){visibility:hidden}
+.sayings-banner{
+  --sayings-top:#164368;--sayings-bottom:#142944;--sayings-accent:#f2d09b;
+  position:relative;isolation:isolate;overflow:hidden;padding:17px;
+  border:1px solid rgba(255,255,255,.25);border-radius:22px;
+  color:#fff8ee;background:var(--sayings-bottom);box-shadow:0 12px 30px rgba(22,42,69,.24);
 }
+.sayings-banner[data-saying="2"]{--sayings-top:#235349;--sayings-bottom:#142f31;--sayings-accent:#c4e3b6}
+.sayings-banner[data-saying="3"]{--sayings-top:#5c375b;--sayings-bottom:#342341;--sayings-accent:#f6c5db}
+.sayings-banner[data-saying="4"]{--sayings-top:#235169;--sayings-bottom:#142d45;--sayings-accent:#b5e3e9}
+.sayings-banner[data-saying="5"]{--sayings-top:#484b78;--sayings-bottom:#252c4c;--sayings-accent:#cbd3f8}
+.sayings-banner[data-saying="6"]{--sayings-top:#674732;--sayings-bottom:#382a37;--sayings-accent:#ffdaa1}
+.sayings-banner::before{
+  content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(145deg,var(--sayings-top),var(--sayings-bottom));
+}
+.sayings-banner::after{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  inline-size:240px;block-size:240px;inset-inline-end:-91px;inset-block-start:-107px;
+  border:1px solid rgba(255,255,255,.16);border-radius:50%;
+  box-shadow:0 0 0 15px rgba(255,255,255,.045),0 0 0 32px rgba(255,255,255,.04),0 0 0 51px rgba(255,255,255,.028);
+}
+.sayings-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sayings-bar h2{font-size:14px;line-height:1.5;color:var(--sayings-accent);font-weight:700;margin:0}
+#sayings-count{font-size:12px;color:#fff8ee;font-variant-numeric:tabular-nums;white-space:nowrap;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:1px 9px}
+.sayings-ornament{display:flex;align-items:center;gap:8px;color:var(--sayings-accent);margin-block-start:9px;min-height:20px}
+.sayings-ornament::after{content:'';block-size:1px;flex:1;background:linear-gradient(to left,var(--sayings-accent),rgba(255,255,255,.16));opacity:.6}
+.sayings-ornament svg{width:22px;height:20px;fill:currentColor}
+.sayings-cards{display:grid;align-items:center;min-height:142px}
+.sayings-card{grid-area:1/1;margin:0;padding-block:11px 14px;min-width:0}
+.sayings-card[aria-hidden="true"]{visibility:hidden}
+.sayings-card p{font-family:"Frank Ruhl Libre",var(--sans);font-size:clamp(19px,1.62vw,24px);font-weight:700;line-height:1.38;margin:0;text-wrap:pretty;overflow-wrap:break-word}
+.sayings-card.is-entering p{animation:sayings-enter 420ms cubic-bezier(.18,.67,.29,1) both}
+@keyframes sayings-enter{from{opacity:0;transform:translateX(var(--sayings-slide,11px))}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.sayings-card.is-entering p{animation:none}}
+.sayings-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-block:0 11px}
+.sayings-progress span{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.3)}
+.sayings-progress .is-current{background:var(--sayings-accent)}
+.sayings-controls{display:grid;grid-template-columns:44px 1fr 44px;gap:7px}
+.sayings-controls[hidden]{display:none}
+.sayings-controls button{min-height:44px;padding:4px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);border-radius:9px;color:#fff8ee;font-size:14px;font-weight:600;cursor:pointer}
+.sayings-controls button[data-sayings="toggle"]{color:var(--sayings-accent)}
+.sayings-controls button:hover{background:rgba(255,255,255,.17)}
+.sayings-controls button:focus-visible{outline-color:var(--sayings-accent)}
+@media(max-width:960px){.sayings-banner{padding:14px 16px}.sayings-cards{min-height:116px}}
+@media(max-width:720px){body.sayings-in-view .fab-wa:not(:focus){visibility:hidden}}
 </style>
 </head>
 <body>
@@ -333,14 +359,16 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
     <h2 id="sayings-title">פתגמים לחיים</h2>
     <span id="sayings-count" dir="ltr" aria-hidden="true">1 / 6</span>
   </div>
+  <div class="sayings-ornament" aria-hidden="true"><svg viewBox="0 0 22 20" focusable="false"><path d="M10 3C6.1 4.8 3 7.7 3 12c0 2.5 1.4 4 3.5 4 2 0 3.5-1.5 3.5-3.4 0-2-1.5-3.1-3.2-3.2.4-1.7 1.8-3.5 4.1-5L10 3Zm10 0c-3.9 1.8-7 4.7-7 9 0 2.5 1.4 4 3.5 4 2 0 3.5-1.5 3.5-3.4 0-2-1.5-3.1-3.2-3.2.4-1.7 1.8-3.5 4.1-5L20 3Z"/></svg></div>
   <div id="sayings-cards" class="sayings-cards" aria-live="off">
-    <figure class="sayings-card"><p>האמונה שכל מה שבא מאת ה׳ זה טוב, זה מביא שיהיה טוב בפועל</p><figcaption>על פי <a href="https://www.chabadlibrary.org/books/3401310094">אגרת הקודש, פרק י״א</a></figcaption></figure>
-    <figure class="sayings-card" hidden><p>עניין התשובה אינו כמו שהעולם חושב שהוא ע״י תענית וסיגופים, כי אם על ידי מעשים טובים</p><figcaption>נוסח מהשלט</figcaption></figure>
-    <figure class="sayings-card" hidden><p>ההתבוננות במעלת חברו מביאה לאהבת ישראל</p><figcaption>על פי <a href="https://www.chabadlibrary.org/books/adhaz/tanya/1/32.htm">תניא, פרק ל״ב</a></figcaption></figure>
-    <figure class="sayings-card" hidden><p>את היצר, אי אפשר לנצחו בעצלות וכבדות כי אם בזריזות הנמשכת משמחה או פתיחת הלב וטהרתו מכל נדנוד דאגה ועצב בעולם</p><figcaption>על פי <a href="https://chabadlibrary.org/books/adhaz/tanya/1/26.htm">ליקוטי אמרים, פרק כ״ו</a></figcaption></figure>
-    <figure class="sayings-card" hidden><p>המוח שליט על הלב. כל אדם יכול ברצונו שבמוחו להתאפק ולמשול ברוח תאוותו שבליבו</p><figcaption>על פי <a href="https://karvenu.co.il/tanya/likutei-amarim/12/">תניא, פרק י״ב</a></figcaption></figure>
-    <figure class="sayings-card" hidden><p>יש להיזהר שלא לבוא לידי עצבות אפילו מעבירות אלא להיות תמיד בשמחה</p><figcaption>נוסח מהשלט</figcaption></figure>
+    <figure class="sayings-card"><p>האמונה שכל מה שבא מאת ה׳ זה טוב, זה מביא שיהיה טוב בפועל</p></figure>
+    <figure class="sayings-card" hidden><p>עניין התשובה אינו כמו שהעולם חושב שהוא ע״י תענית וסיגופים, כי אם על ידי מעשים טובים</p></figure>
+    <figure class="sayings-card" hidden><p>ההתבוננות במעלת חברו מביאה לאהבת ישראל</p></figure>
+    <figure class="sayings-card" hidden><p>את היצר, אי אפשר לנצחו בעצלות וכבדות כי אם בזריזות הנמשכת משמחה או פתיחת הלב וטהרתו מכל נדנוד דאגה ועצב בעולם</p></figure>
+    <figure class="sayings-card" hidden><p>המוח שליט על הלב. כל אדם יכול ברצונו שבמוחו להתאפק ולמשול ברוח תאוותו שבליבו</p></figure>
+    <figure class="sayings-card" hidden><p>יש להיזהר שלא לבוא לידי עצבות אפילו מעבירות אלא להיות תמיד בשמחה</p></figure>
   </div>
+  <div class="sayings-progress" aria-hidden="true"><span class="is-current"></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="sayings-controls" hidden>
     <button type="button" data-sayings="prev" aria-label="פתגם קודם" aria-controls="sayings-cards">→</button>
     <button type="button" data-sayings="toggle" aria-controls="sayings-cards">השהיה</button>
@@ -631,6 +659,7 @@ if('serviceWorker' in navigator){
   if (!banner) return;
   const deck = banner.querySelector('#sayings-cards');
   const cards = [...deck.children];
+  const progress = [...banner.querySelectorAll('.sayings-progress span')];
   const count = banner.querySelector('#sayings-count');
   const controls = banner.querySelector('.sayings-controls');
   const toggle = controls.querySelector('[data-sayings="toggle"]');
@@ -644,13 +673,20 @@ if('serviceWorker' in navigator){
   let playing = !motion.matches;
   let timer;
   let hover = false;
-  function display(index) {
+  function display(index, step = 0) {
     current = (index + cards.length) % cards.length;
     cards.forEach((card, i) => {
       card.setAttribute('aria-hidden', String(i !== current));
       card.inert = i !== current;
       card.hidden = false;
+      card.classList.remove('is-entering');
+      progress[i]?.classList.toggle('is-current', i === current);
     });
+    banner.dataset.saying = String(current + 1);
+    if (step && !motion.matches) {
+      banner.style.setProperty('--sayings-slide', step < 0 ? '-11px' : '11px');
+      cards[current].classList.add('is-entering');
+    }
     count.textContent = `${current + 1} / ${cards.length}`;
   }
   function schedule() {
@@ -659,7 +695,7 @@ if('serviceWorker' in navigator){
     toggle.setAttribute('aria-label', playing ? 'השהיית החלפת הפתגמים' : 'הפעלת החלפת הפתגמים');
     deck.setAttribute('aria-live', playing ? 'off' : 'polite');
     if (playing && !document.hidden && !hover && !deck.contains(document.activeElement)) {
-      timer = setTimeout(() => { display(current + 1); schedule(); }, 10000);
+      timer = setTimeout(() => { display(current + 1, 1); schedule(); }, 10000);
     }
   }
   controls.addEventListener('click', event => {
@@ -670,7 +706,8 @@ if('serviceWorker' in navigator){
     else {
       playing = false;
       deck.setAttribute('aria-live', 'polite');
-      display(current + (action === 'next' ? 1 : -1));
+      const step = action === 'next' ? 1 : -1;
+      display(current + step, step);
     }
     schedule();
   });
