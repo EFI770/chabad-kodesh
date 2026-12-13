@@ -210,6 +210,36 @@ body.dark .mobile-menu{background:#0f1d33}
 .hero-grid>*, .contact-grid>*, .services-grid>*, .kodesh-grid>*, .videos-wrap>*{min-width:0}
 h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
 </style>
+<style id="sayings-styles">
+/* Ratamim sayings banner */
+@media(min-width:961px){
+  .hero-grid{grid-template-columns:minmax(0,1.46fr) minmax(0,1fr) minmax(232px,.86fr);column-gap:clamp(16px,2.1vw,28px)}
+  .sayings-banner{grid-column:3;grid-row:1/span 3}
+}
+@media(max-width:960px){
+  .sayings-banner{grid-column:1;grid-row:auto;width:min(100%,520px);justify-self:center;order:-2}
+  .hero-grid .hero-rebbe{order:-3}
+}
+.sayings-banner{padding:17px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);color:var(--text)}
+.sayings-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block-end:9px;border-bottom:1px solid var(--ac-soft)}
+.sayings-bar h2{font-size:15px;line-height:1.5;color:var(--pr);font-weight:700;margin:0}
+#sayings-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sayings-cards{display:grid;align-items:center}
+.sayings-card{grid-area:1/1;margin:0;padding-block:12px}
+.sayings-card[aria-hidden="true"]{visibility:hidden}
+.sayings-card p{font-size:clamp(17px,1.45vw,20px);font-weight:600;line-height:1.6;margin:0 0 9px}
+.sayings-card figcaption{font-size:13px;line-height:1.5;color:var(--muted)}
+.sayings-card figcaption a{color:var(--pr-deep);text-decoration:underline;text-underline-offset:3px}
+.sayings-controls{display:grid;grid-template-columns:44px 1fr 44px;gap:6px}
+.sayings-controls[hidden]{display:none}
+.sayings-controls button{min-height:44px;padding:4px;border:1px solid var(--ac-soft);background:var(--bg-soft);border-radius:9px;color:var(--pr-deep);font-size:14px;font-weight:600;cursor:pointer}
+.sayings-controls button:hover{background:var(--ac-soft)}
+@media(max-width:960px){.sayings-banner{padding:13px 15px}.sayings-card{padding-block:10px}}
+
+@media(max-width:720px){
+  body.sayings-in-view .fab-wa:not(:focus){visibility:hidden}
+}
+</style>
 </head>
 <body>
 
@@ -297,6 +327,26 @@ h1,h2,h3,p,li,a.btn,strong,span{overflow-wrap:break-word}
         </div>
       </aside>
       </div>
+
+<aside class="sayings-banner" aria-labelledby="sayings-title" dir="rtl">
+  <div class="sayings-bar">
+    <h2 id="sayings-title">פתגמים לחיים</h2>
+    <span id="sayings-count" dir="ltr" aria-hidden="true">1 / 6</span>
+  </div>
+  <div id="sayings-cards" class="sayings-cards" aria-live="off">
+    <figure class="sayings-card"><p>האמונה שכל מה שבא מאת ה׳ זה טוב, זה מביא שיהיה טוב בפועל</p><figcaption>על פי <a href="https://www.chabadlibrary.org/books/3401310094">אגרת הקודש, פרק י״א</a></figcaption></figure>
+    <figure class="sayings-card" hidden><p>עניין התשובה אינו כמו שהעולם חושב שהוא ע״י תענית וסיגופים, כי אם על ידי מעשים טובים</p><figcaption>נוסח מהשלט</figcaption></figure>
+    <figure class="sayings-card" hidden><p>ההתבוננות במעלת חברו מביאה לאהבת ישראל</p><figcaption>על פי <a href="https://www.chabadlibrary.org/books/adhaz/tanya/1/32.htm">תניא, פרק ל״ב</a></figcaption></figure>
+    <figure class="sayings-card" hidden><p>את היצר, אי אפשר לנצחו בעצלות וכבדות כי אם בזריזות הנמשכת משמחה או פתיחת הלב וטהרתו מכל נדנוד דאגה ועצב בעולם</p><figcaption>על פי <a href="https://chabadlibrary.org/books/adhaz/tanya/1/26.htm">ליקוטי אמרים, פרק כ״ו</a></figcaption></figure>
+    <figure class="sayings-card" hidden><p>המוח שליט על הלב. כל אדם יכול ברצונו שבמוחו להתאפק ולמשול ברוח תאוותו שבליבו</p><figcaption>על פי <a href="https://karvenu.co.il/tanya/likutei-amarim/12/">תניא, פרק י״ב</a></figcaption></figure>
+    <figure class="sayings-card" hidden><p>יש להיזהר שלא לבוא לידי עצבות אפילו מעבירות אלא להיות תמיד בשמחה</p><figcaption>נוסח מהשלט</figcaption></figure>
+  </div>
+  <div class="sayings-controls" hidden>
+    <button type="button" data-sayings="prev" aria-label="פתגם קודם" aria-controls="sayings-cards">→</button>
+    <button type="button" data-sayings="toggle" aria-controls="sayings-cards">השהיה</button>
+    <button type="button" data-sayings="next" aria-label="פתגם הבא" aria-controls="sayings-cards">←</button>
+  </div>
+</aside>
     </div>
   </section>
 
@@ -575,5 +625,65 @@ if('serviceWorker' in navigator){
 <script src="a11y.js" defer></script>
 <script type="module" src="weekly-teaching.mjs"></script>
 <script type="module" src="pinned-event.mjs?v=3"></script>
+<script>
+(() => {
+  const banner = document.querySelector('.sayings-banner');
+  if (!banner) return;
+  const deck = banner.querySelector('#sayings-cards');
+  const cards = [...deck.children];
+  const count = banner.querySelector('#sayings-count');
+  const controls = banner.querySelector('.sayings-controls');
+  const toggle = controls.querySelector('[data-sayings="toggle"]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('sayings-in-view', entry.isIntersecting);
+    }).observe(banner);
+  }
+  let current = 0;
+  let playing = !motion.matches;
+  let timer;
+  let hover = false;
+  function display(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.setAttribute('aria-hidden', String(i !== current));
+      card.inert = i !== current;
+      card.hidden = false;
+    });
+    count.textContent = `${current + 1} / ${cards.length}`;
+  }
+  function schedule() {
+    clearTimeout(timer);
+    toggle.textContent = playing ? 'השהיה' : 'הפעלה';
+    toggle.setAttribute('aria-label', playing ? 'השהיית החלפת הפתגמים' : 'הפעלת החלפת הפתגמים');
+    deck.setAttribute('aria-live', playing ? 'off' : 'polite');
+    if (playing && !document.hidden && !hover && !deck.contains(document.activeElement)) {
+      timer = setTimeout(() => { display(current + 1); schedule(); }, 10000);
+    }
+  }
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-sayings]');
+    if (!button) return;
+    const action = button.dataset.sayings;
+    if (action === 'toggle') playing = !playing;
+    else {
+      playing = false;
+      deck.setAttribute('aria-live', 'polite');
+      display(current + (action === 'next' ? 1 : -1));
+    }
+    schedule();
+  });
+  banner.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hover = true; schedule(); } });
+  banner.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hover = false; schedule(); } });
+  deck.addEventListener('focusin', schedule);
+  deck.addEventListener('focusout', () => setTimeout(schedule, 0));
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', event => { if (event.matches) playing = false; schedule(); });
+  display(0);
+  controls.hidden = false;
+  schedule();
+})();
+</script>
 </body>
 </html>
