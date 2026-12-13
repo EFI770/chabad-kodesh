@@ -1,4 +1,4 @@
-const CACHE_NAME = "chabad-kodesh-v20";
+const CACHE_NAME = "chabad-kodesh-v21";
 const CACHE_PREFIX = "chabad-kodesh-"; // shared origin efi770.github.io: never touch other apps' caches
 const FILES_TO_CACHE = [
   "./",
@@ -13,7 +13,7 @@ const FILES_TO_CACHE = [
   "./icon-512.png",
   "./content.json",
   "./weekly-teaching.mjs",
-  "./pinned-event.mjs",
+  "./pinned-event.mjs?v=3",
   "./parasha-key.mjs",
   "./media/rebbe-portrait.jpg"
 ];

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>עריכת שיעורים | בית חב״ד כפר רתמים</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9f2fb;color:#132b42;font:1rem/1.6 system-ui,Arial,sans-serif}main{max-width:720px;margin:auto;padding:25px 16px 60px}h1,h2{line-height:1.3}a{color:#154a72}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #1874bd;outline-offset:3px}header p{color:#465f75}fieldset,article{min-width:0;margin:18px 0;padding:15px 16px;background:#fff;border:1px solid #b4ccdf;border-radius:14px}legend{background:#e9f2fb;padding:0 8px;font-weight:750}label{display:block;margin:9px 0}.block{width:100%;border:1px solid #6e8aa0;border-radius:8px;background:#fff;color:inherit;font:inherit;padding:7px;display:block}details{margin-top:15px;border-top:1px solid #d7e4ed;padding-top:8px}summary{cursor:pointer;font-weight:700}.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}button,.button{font:inherit;border:0;border-radius:8px;padding:10px 14px;background:#195481;color:#fff;cursor:pointer;text-decoration:none}button:disabled{opacity:.6;cursor:wait}.steps{padding-inline-start:25px}output{display:block}.preview-event p{margin:4px 0}#copyText{min-height:130px;direction:ltr;font-family:monospace}#status{min-height:1.6em}small{font-size:.9rem}
+</style>
+<script type="module" src="events-editor.mjs"></script>
+</head>
+<body><main>
+<header><a href="./">חזרה לאתר בית חב״ד</a><h1>עריכת השיעורים הקבועים</h1><p>שינוי כאן לא מפרסם מיד. רק מי שמחובר לחשבון GitHub עם הרשאת עריכה יכול לשמור את העדכון באתר.</p></header>
+<form id="editor" hidden>
+<template id="eventFields"><fieldset><legend></legend>
+<label><input type="checkbox" data-field="enabled"> להציג באתר</label>
+<label>שם השיעור<input class="block" data-field="title" maxlength="100"></label>
+<label>יום ושעה קבועים<input class="block" data-field="schedule" maxlength="80"></label>
+<label>הערה קבועה, למשל מקום המפגש<input class="block" data-field="note" maxlength="120"></label>
+<details><summary>שינוי זמני</summary>
+<label><input type="checkbox" data-field="temporary"> להציג שינוי זמני במקום המועד הקבוע</label>
+<div class="dates"><label>מתאריך<input class="block" type="date" data-field="from"></label><label>עד תאריך (כולל)<input class="block" type="date" data-field="through"></label></div>
+<label>היום והשעה שיוצגו בתקופה זו<input class="block" data-field="changeSchedule" maxlength="80"></label>
+<label>הערה לתקופה זו (אפשר להשאיר ריק)<input class="block" data-field="changeNote" maxlength="120"></label>
+<small>בחר מתי ההודעה תתחיל להופיע ועד איזה תאריך, לפי שעון ישראל. לאחר מכן יוצג שוב המועד הקבוע.</small>
+</details></fieldset></template>
+<div id="fields"></div>
+<article><h2>תצוגה מקדימה להיום</h2><output id="preview"></output></article>
+<div class="buttons"><button id="prepare" type="submit">1. העתקת העדכון</button><a class="button" id="openGithub" href="https://github.com/EFI770/chabad-kodesh/edit/main/data/pinned-event.json" target="_blank" rel="noopener">2. פתיחה ב־GitHub</a></div>
+<ol class="steps"><li>מעדכנים את השדות ולוחצים על ״העתקת העדכון״.</li><li>פותחים את GitHub, מחליפים את כל תוכן הקובץ בטקסט שהועתק ולוחצים על <bdi>Commit changes</bdi> לענף <bdi>main</bdi>.</li></ol>
+<details id="manual"><summary>הטקסט להעתקה ידנית</summary><label>העדכון המלא<textarea class="block" id="copyText" readonly></textarea></label></details>
+</form>
+<p id="status" role="status">טוען את פרטי השיעורים…</p>
+</main></body></html>

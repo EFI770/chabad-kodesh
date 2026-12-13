@@ -38,3 +38,10 @@ test('two listings appear independently, without inventing a venue or clock time
   assert.deepEqual(parsePinnedEvents({ events: [valid, other] }), [parsePinnedEvent(valid), parsePinnedEvent(other)]);
   assert.deepEqual(parsePinnedEvents({ events: [{...valid, enabled:false}, other] }), [parsePinnedEvent(other)]);
 });
+
+test('a dated exception takes effect only inside its window and the regular time returns automatically', () => {
+  const shifted = { ...valid, override: { from: '2026-12-18', through: '2026-12-20', schedule: 'יום ראשון בערב', note: '' } };
+  assert.deepEqual(parsePinnedEvent(shifted, '2026-12-17'), parsePinnedEvent(valid));
+  assert.deepEqual(parsePinnedEvent(shifted, '2026-12-20'), { title: valid.title, schedule: 'יום ראשון בערב', note: '' });
+  assert.deepEqual(parsePinnedEvent(shifted, '2026-12-21'), parsePinnedEvent(valid));
+});
