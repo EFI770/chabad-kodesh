@@ -525,9 +525,11 @@ function render(data){
   if($('chavrutaText')) $('chavrutaText').textContent=c.text||'';
   const chavrutaStatus='חברותא החדשה - ההרשמה עדיין לא פתוחה';
   const chavrutaUrl=(c.url && /^https:\/\//.test(c.url))?c.url:'';
+  // TEMP 2026-12-13: Efi asked to remove the Chavruta button until the app reopens. Revert this commit to restore.
+  const SHOW_CHAVRUTA_CTA=false;
   const chavrutaFab=$('chavrutaFab');
   if(chavrutaFab){
-    if(chavrutaUrl){
+    if(SHOW_CHAVRUTA_CTA && chavrutaUrl){
       chavrutaFab.style.display='';
       chavrutaFab.textContent='חברותא';
       chavrutaFab.href=chavrutaUrl; chavrutaFab.target='_blank'; chavrutaFab.rel='noopener';
@@ -539,7 +541,8 @@ function render(data){
   }
   const chavrutaBtn=$('chavrutaBtn');
   if(chavrutaBtn){
-    if(chavrutaUrl){
+    if(!SHOW_CHAVRUTA_CTA){ chavrutaBtn.style.display='none'; }
+    else if(chavrutaUrl){
       chavrutaBtn.textContent=c.button||'כניסה לחברותא';
       chavrutaBtn.href=chavrutaUrl; chavrutaBtn.target='_blank'; chavrutaBtn.rel='noopener';
       chavrutaBtn.removeAttribute('aria-disabled');
