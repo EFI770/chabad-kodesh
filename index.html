@@ -531,17 +531,12 @@ body.dark .shabbat-wrap :is(.shabbat-source,.shabbat-heading span:not(.shabbat-m
         <div class="eyebrow" id="aboutEyebrow">בית פתוח לכל יהודי</div>
         <h2 class="h2" id="aboutTitle">אודות בית חב״ד</h2>
       </div>
-      <div class="services-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="services-grid" style="grid-template-columns:1fr">
         <div class="c-card">
           <h3 id="aboutHeading">מי אנחנו</h3>
           <p id="aboutP1">בית חב״ד כפר רתמים פועל מתוך שליחותו של הרבי מליובאוויטש — להיות כתובת לכל עניין יהודי.</p>
           <p id="aboutP2" style="margin-top:12px">העבודה נעשית בנחת, באחריות ובאהבת ישראל אמיתית.</p>
           <p style="margin-top:16px;color:var(--gold-deep);font-weight:600" id="aboutFooter">בית חב״ד כפר רתמים · 052-7707441</p>
-        </div>
-        <div class="c-card">
-          <h3 id="aboutHeadingMini">בקיצור</h3>
-          <p id="aboutP1Short">שיעורים, חגים, תשמישי קדושה, חברותא ושירות קהילתי חם.</p>
-          <p class="mini-note" id="aboutFooter2">עודכן: <span id="updatedAt">—</span></p>
         </div>
       </div>
     </div>
@@ -652,8 +647,6 @@ function render(data){
   if($('aboutP1')) $('aboutP1').textContent=a.p1||'';
   if($('aboutP2')) $('aboutP2').textContent=a.p2||'';
   if($('aboutFooter')) $('aboutFooter').textContent=a.footer||'';
-  if($('aboutP1Short')) $('aboutP1Short').textContent=a.p1||'';
-  if($('updatedAt')) $('updatedAt').textContent=data.updatedAt||'—';
 
   const k=data.kodesh||{};
   if($('kodeshTitle')) $('kodeshTitle').textContent=k.title||'תשמישי קדושה';
