@@ -57,7 +57,8 @@ function isSourceUrl(url) {
   try {
     const parsed = new URL(url);
     return parsed.protocol === 'https:' && !parsed.username && !parsed.password
-      && ['www.chabadlibrary.org', 'www.chabad.org.il'].includes(parsed.hostname);
+      && (['www.chabadlibrary.org', 'www.chabad.org.il'].includes(parsed.hostname)
+        || parsed.href === 'https://pnimi.org/toc/1601520058');
   } catch {
     return false;
   }
