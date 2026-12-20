@@ -3,6 +3,8 @@ import { weeklyTeaching } from './parasha-key.mjs';
 const section = document.getElementById('weeklyTeaching');
 const heading = document.getElementById('parashaLine');
 let originalHeading;
+// The section is hidden on initial paint, so the browser cannot resolve this fragment yet.
+let pendingFragment = location.hash === '#weeklyTeaching';
 
 async function json(path) {
   const response = await fetch(path, {cache:'no-store', signal:AbortSignal.timeout(5000)});
@@ -39,6 +41,10 @@ async function update() {
     }));
     document.getElementById('weeklyTeachingCitation').textContent = citation;
     document.getElementById('weeklyTeachingSource').href = sourceUrl;
+    if (pendingFragment) {
+      pendingFragment = false;
+      if (location.hash === '#weeklyTeaching') section.scrollIntoView({block:'start', behavior:'instant'});
+    }
   } finally {
     running = false;
   }
